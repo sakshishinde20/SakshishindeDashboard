@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wellness - ExamFlow</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #f5f7fa;
+    }
+
+    .dashboard {
+      display: flex;
+      height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #1f2937;
+      color: white;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      padding: 12px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .sidebar ul li:hover {
+      background: #374151;
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px;
+      background: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      max-width: 500px;
+    }
+
+    button {
+      font-size: 24px;
+      margin: 10px;
+      padding: 10px;
+      border: none;
+      cursor: pointer;
+      border-radius: 10px;
+      background: #e5e7eb;
+    }
+
+    button:hover {
+      background: #d1d5db;
+    }
+
+    #suggestion {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>ExamFlow</h2>
+    <ul>
+      <li onclick="goToPage('dashboard.html')">🏠 Dashboard</li>
+      <li onclick="goToPage('schedule.html')">📅 Schedule</li>
+      <li onclick="goToPage('planner.html')">⏰ Planner</li>
+      <li onclick="goToPage('analytics.html')">📊 Analytics</li>
+      <li onclick="goToPage('ai.html')">🤖 AI</li>
+      <li onclick="goToPage('library.html')">📚 Library</li>
+      <li onclick="goToPage('gamification.html')">🎮 Gamification</li>
+      <li onclick="goToPage('wellness.html')">😌 Wellness</li>
+       <li onclick="goToPage('logout.html')">👤 Logout</li>
+    </ul>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+
+    <div class="topbar">
+      <input placeholder="Search..." />
+      <span>🔔</span>
+      <span>👤</span>
+    </div>
+
+    <div class="content">
+
+      <div class="box">
+        <h2>😌 Stress Management</h2>
+
+        <p>How are you feeling?</p>
+
+        <button onclick="setMood('low')">😊</button>
+        <button onclick="setMood('medium')">😐</button>
+        <button onclick="setMood('high')">😫</button>
+
+        <p id="suggestion"></p>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  function goToPage(page) {
+    window.location.href = page;
+  }
+
+  function setMood(level) {
+    let message = "";
+
+    if (level === "low") {
+      message = "Great! Keep studying and stay consistent 👍";
+    } 
+    else if (level === "medium") {
+      message = "Take short breaks and relax a bit ☕";
+    } 
+    else if (level === "high") {
+      message = "You are stressed 😟 Take deep breaths and rest for 10 minutes.";
+    }
+
+    document.getElementById("suggestion").innerText = message;
+  }
+</script>
+
+</body>
+</html>

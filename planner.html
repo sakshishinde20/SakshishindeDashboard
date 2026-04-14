@@ -1,0 +1,226 @@
+<script>
+function goToPage(page){
+  window.location.href = page;
+}
+</script>
+
+<li onclick="goToPage('planner.html')">📖 Study Planner</li>
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Study Planner</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    body{
+      margin:0;
+      font-family:Arial;
+      display:flex;
+      background:#f5f7fa;
+    }
+
+    /* SIDEBAR */
+    .sidebar{
+      width:250px;
+      background:#1e293b;
+      color:white;
+      height:100vh;
+      padding:20px;
+    }
+
+    .sidebar h2{
+      margin-bottom:30px;
+    }
+
+    .sidebar ul{
+      list-style:none;
+      padding:0;
+    }
+
+    .sidebar li{
+      padding:12px;
+      cursor:pointer;
+      border-radius:8px;
+      margin-bottom:10px;
+      color:#cbd5e1;
+    }
+
+    .sidebar li:hover,
+    .active{
+      background:#3b82f6;
+      color:white;
+    }
+
+    /* MAIN */
+    .main{
+      flex:1;
+      padding:20px;
+    }
+
+    .top{
+      margin-bottom:20px;
+    }
+
+    .grid{
+      display:flex;
+      gap:20px;
+    }
+
+    /* CARD */
+    .card{
+      background:white;
+      padding:20px;
+      border-radius:12px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.05);
+      flex:1;
+    }
+
+    /* CALENDAR */
+    .calendar-box{
+      text-align:center;
+    }
+
+    .month{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:10px;
+    }
+
+    .days{
+      display:grid;
+      grid-template-columns:repeat(7,1fr);
+      gap:8px;
+      margin-top:10px;
+    }
+
+    .day{
+      padding:10px;
+      border-radius:8px;
+    }
+
+    .today{
+      background:#111827;
+      color:white;
+    }
+
+    /* TASKS */
+    .task{
+      background:#f8fafc;
+      padding:10px;
+      margin-bottom:10px;
+      border-radius:10px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .add-btn{
+      background:#3b82f6;
+      color:white;
+      border:none;
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    .input{
+      display:flex;
+      margin-top:10px;
+    }
+
+    .input input{
+      flex:1;
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #ddd;
+    }
+
+    .input button{
+      margin-left:10px;
+      padding:10px;
+      background:#3b82f6;
+      color:white;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>ExamFlow</h2>
+
+  <ul>
+    <li onclick="goToPage('dashboard.html')">🏠 Dashboard</li>
+    <li onclick="goToPage('schedule.html')">📅 Schedule</li>
+    <li class="active" onclick="goToPage('planner.html')">📖 Study Planner</li>
+    <li onclick="goToPage('analytics.html')">📊 Analytics</li>
+    <li onclick="goToPage('ai.html')">🤖 AI</li>
+    <li onclick="goToPage('library.html')">📚 Library</li>
+    <li onclick="goToPage('gamification.html')">🎮 Gamification</li>
+    <li onclick="goToPage('wellness.html')">😌 Wellness</li>
+        <li onclick="goToPage('logout.html')">👤 Logout</li>
+  </ul>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <h1>Study Planner</h1>
+
+  <div class="grid">
+
+    <!-- CALENDAR -->
+    <div class="card calendar-box">
+      <h3>Calendar</h3>
+
+      <div class="month">
+        <button>&lt;</button>
+        <b>April 2026</b>
+        <button>&gt;</button>
+      </div>
+
+      <div class="days">
+        <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+
+        <div>29</div><div>30</div><div>31</div><div>1</div><div>2</div><div>3</div><div>4</div>
+
+        <div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div>
+
+        <div>12</div><div>13</div><div class="today">14</div><div>15</div><div>16</div><div>17</div><div>18</div>
+      </div>
+    </div>
+
+    <!-- TASKS -->
+    <div class="card">
+
+      <h3>Tasks for Apr 14</h3>
+
+      <div class="task">Review Calculus Chapter 5 <span>09:00 AM ❌</span></div>
+      <div class="task">Physics Practice Problems <span>11:00 AM ❌</span></div>
+      <div class="task">Chemistry Lab Report <span>02:00 PM ❌</span></div>
+
+      <div class="input">
+        <input placeholder="Add new task...">
+        <button>Add</button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function goToPage(page){
+  window.location.href = page;
+}
+</script>
+
+</body>
+</html>

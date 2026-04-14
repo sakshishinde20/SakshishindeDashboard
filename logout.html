@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Logout - ExamFlow</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family:Arial;
+      background:#f5f7fa;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+
+    .box{
+      background:white;
+      padding:30px;
+      border-radius:15px;
+      text-align:center;
+      box-shadow:0 10px 25px rgba(0,0,0,0.1);
+      width:320px;
+    }
+
+    h2{
+      margin-bottom:10px;
+    }
+
+    p{
+      color:#555;
+      margin-bottom:20px;
+    }
+
+    .buttons{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+    }
+
+    button{
+      flex:1;
+      padding:10px;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:14px;
+    }
+
+    .yes{
+      background:#ef4444;
+      color:white;
+    }
+
+    .no{
+      background:#3b82f6;
+      color:white;
+    }
+
+    .yes:hover{
+      background:#dc2626;
+    }
+
+    .no:hover{
+      background:#2563eb;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Are you sure?</h2>
+  <p>Do you really want to logout?</p>
+
+  <div class="buttons">
+    <button class="yes" onclick="confirmLogout()">Yes, Logout</button>
+    <button class="no" onclick="cancelLogout()">Cancel</button>
+  </div>
+</div>
+
+<script>
+function confirmLogout(){
+  sessionStorage.removeItem("loggedIn");
+  window.location.href = "index.html";
+}
+
+function cancelLogout(){
+  window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+<li onclick="goToPage('library.html')">📚 Library</li>
+
+<script>
+function goToPage(page){
+  window.location.href = page;
+}
+</script>
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Library - ExamFlow</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family:Arial;
+      display:flex;
+      background:#f5f7fa;
+    }
+
+    /* SIDEBAR */
+    .sidebar{
+      width:250px;
+      background:#1e293b;
+      color:white;
+      height:100vh;
+      padding:20px;
+    }
+
+    .sidebar ul{
+      list-style:none;
+      padding:0;
+    }
+
+    .sidebar li{
+      padding:12px;
+      cursor:pointer;
+      border-radius:8px;
+      margin-bottom:10px;
+      color:#cbd5e1;
+    }
+
+    .sidebar li:hover,
+    .active{
+      background:#3b82f6;
+      color:white;
+    }
+
+    /* MAIN */
+    .main{
+      flex:1;
+      padding:20px;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:20px;
+    }
+
+    .search{
+      width:300px;
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #ddd;
+    }
+
+    /* CARDS */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .card{
+      background:white;
+      padding:20px;
+      border-radius:12px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .card h3{
+      margin-bottom:10px;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:5px 10px;
+      background:#e0f2fe;
+      color:#0284c7;
+      border-radius:8px;
+      font-size:12px;
+      margin-top:10px;
+    }
+
+    button{
+      margin-top:10px;
+      padding:8px 12px;
+      background:#3b82f6;
+      color:white;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>ExamFlow</h2>
+
+  <ul>
+    <li onclick="goToPage('dashboard.html')">🏠 Dashboard</li>
+    <li onclick="goToPage('schedule.html')">📅 Schedule</li>
+    <li onclick="goToPage('planner.html')">📖 Study Planner</li>
+    <li onclick="goToPage('analytics.html')">📊 Analytics</li>
+    <li onclick="goToPage('ai.html')">🤖 AI Assistant</li>
+    <li class="active" onclick="goToPage('library.html')">📚 Library</li>
+    <li onclick="goToPage('gamification.html')">🎮 Gamification</li>
+    <li onclick="goToPage('wellness.html')">😌 Wellness</li>
+       <li onclick="logout()">👤 Logout</li>
+  </ul>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <div class="topbar">
+    <h1>Library</h1>
+    <input class="search" placeholder="Search books, notes, PDFs...">
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>📘 Mathematics Notes</h3>
+      <p>Complete calculus & algebra revision notes.</p>
+      <span class="tag">PDF</span>
+      <br>
+      <button>Open</button>
+    </div>
+
+    <div class="card">
+      <h3>📗 Physics Formula Sheet</h3>
+      <p>Important formulas for exams and practice.</p>
+      <span class="tag">PDF</span>
+      <br>
+      <button>Open</button>
+    </div>
+
+    <div class="card">
+      <h3>📙 Chemistry Guide</h3>
+      <p>Organic, inorganic & physical chemistry notes.</p>
+      <span class="tag">PDF</span>
+      <br>
+      <button>Open</button>
+    </div>
+
+    <div class="card">
+      <h3>📕 Biology Diagrams</h3>
+      <p>Important labeled diagrams for revision.</p>
+      <span class="tag">Images</span>
+      <br>
+      <button>Open</button>
+    </div>
+
+    <div class="card">
+      <h3>📒 Short Revision Book</h3>
+      <p>Quick revision before exams.</p>
+      <span class="tag">Notes</span>
+      <br>
+      <button>Open</button>
+    </div>
+
+    <div class="card">
+      <h3>📓 Practice Papers</h3>
+      <p>Previous year question papers.</p>
+      <span class="tag">PDF</span>
+      <br>
+      <button>Open</button>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function goToPage(page){
+  window.location.href = page;
+}
+</script>
+
+</body>
+</html>

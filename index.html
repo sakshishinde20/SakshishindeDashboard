@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExamFlow Dashboard</title>
+
+<style>
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body{
+  background:#f5f7fa;
+}
+
+/* TOP NAVBAR */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 60px;
+  background:white;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo span{
+  color:#3b82f6;
+}
+
+/* buttons */
+.nav-right button{
+  margin-left:15px;
+  padding:10px 18px;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.login{
+  background:transparent;
+  border:1px solid #ccc;
+}
+
+.signup{
+  background:#3b82f6;
+  color:white;
+}
+
+/* HERO SECTION */
+.hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:60px;
+  max-width:1200px;
+  margin:auto;
+  margin-top:40px;
+  background:white;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+.hero-text{
+  width:50%;
+}
+
+.hero-text h1{
+  font-size:48px;
+  line-height:1.2;
+}
+
+.hero-text h1 span{
+  color:#3b82f6;
+}
+
+.hero-text p{
+  margin:15px 0;
+  color:#666;
+  font-size:18px;
+}
+
+.btn{
+  margin-top:20px;
+  padding:14px 25px;
+  background:#3b82f6;
+  color:white;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:16px;
+  box-shadow:0 5px 15px rgba(59,130,246,0.3);
+}
+
+
+
+/* IMAGE */
+.hero-img{
+  width:45%;
+}
+
+.hero-img img{
+  width:100%;
+  border-radius:15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">🎓 Exam<span>Flow</span></div>
+
+  <div class="nav-right">
+ <button class="login" onclick="goToLogin()">Login</button>
+<button class="signup" onclick="goToSignup()">Signup</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <h1>Smart <span>Exam Schedule</span> & Time Manager</h1>
+    <p>Plan. Track. Succeed.</p>
+
+    <button class="btn" onclick="getStarted()">Get Started</button>
+    <p id="errorMsg" style="color:red; margin-top:10px;"></p>
+  </div>
+
+  <div class="hero-img">
+    <img src="Exam.png" alt="study">
+  </div>
+</div>
+
+
+<script>
+
+function getStarted(){
+  let isLoggedIn = sessionStorage.getItem("loggedIn");
+  let errorBox = document.getElementById("errorMsg");
+
+  if(isLoggedIn === "true"){
+    window.location.href = "dashboard.html";
+  } else {
+    errorBox.innerText = "Please log in to access your dashboard.";
+    errorBox.style.display = "block";
+  }
+}
+
+// LOGIN PAGE
+function goToLogin(){
+  window.location.href = "login.html";
+}
+
+// SIGNUP PAGE
+function goToSignup(){
+  window.location.href = "signup.html";
+}
+
+</script>
+</body>
+</html>

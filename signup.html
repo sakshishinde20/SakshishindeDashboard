@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Signup - ExamFlow</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background:linear-gradient(135deg,#4facfe,#00f2fe);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+/* MAIN CARD */
+.container{
+  display:flex;
+  width:700px;
+  background:white;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* LEFT IMAGE */
+.left{
+  width:50%;
+  background:#e0f2fe;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.left img{
+  width:80%;
+}
+
+/* RIGHT FORM */
+.right{
+  width:50%;
+  padding:30px;
+}
+
+h2{
+  margin-bottom:20px;
+}
+
+/* INPUT */
+.input-box{
+  margin-bottom:15px;
+}
+
+.input-box input{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  outline:none;
+  transition:0.3s;
+}
+
+.input-box input:focus{
+  border-color:#3b82f6;
+  box-shadow:0 0 5px rgba(59,130,246,0.3);
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  padding:12px;
+  background:#3b82f6;
+  color:white;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:16px;
+  margin-top:10px;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#2563eb;
+}
+
+/* ERROR */
+.error{
+  color:red;
+  font-size:14px;
+  margin-top:10px;
+}
+
+/* LINK */
+.link{
+  margin-top:15px;
+  font-size:14px;
+}
+
+.link a{
+  color:#3b82f6;
+  text-decoration:none;
+  font-weight:500;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- LEFT IMAGE -->
+  <div class="left">
+    <!-- 🔥 Add your image here -->
+    <img src="signup.png" alt="signup">
+  </div>
+
+  <!-- RIGHT FORM -->
+  <div class="right">
+    <h2>Create Account</h2>
+
+    <div class="input-box">
+      <input id="user" placeholder="Username">
+    </div>
+
+    <div class="input-box">
+      <input id="pass" type="password" placeholder="Password">
+    </div>
+
+    <div class="input-box">
+      <input id="confirm" type="password" placeholder="Confirm Password">
+    </div>
+
+    <p id="error" class="error"></p>
+
+    <button onclick="signup()">Signup</button>
+
+    <div class="link">
+      Already have an account? <a href="login.html">Login</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function signup(){
+  let u = document.getElementById("user").value.trim();
+  let p = document.getElementById("pass").value.trim();
+  let c = document.getElementById("confirm").value.trim();
+
+  if(u === "" || p === "" || c === ""){
+    document.getElementById("error").innerText = "Please fill all fields";
+    return;
+  }
+
+  if(p !== c){
+    document.getElementById("error").innerText = "Passwords do not match";
+    return;
+  }
+
+  localStorage.setItem("user", u);
+  localStorage.setItem("pass", p);
+
+  // success → go to login
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
